@@ -21,6 +21,7 @@ architecture rtl of uart_rx is
     type rx_state_t is (idle, start, data, stop);
 
     signal rx_state : rx_state_t := idle;
+    signal rx_prev  : std_logic := '1';
 
     signal msg : std_logic_vector(7 downto 0) := (others => '0');
 
@@ -37,13 +38,16 @@ begin
                 cnt      <= 0;
                 idx      <= 0;
                 stb      <= '0';
+                rx_prev  <= rx;
                 rx_state <= idle;
             else
+                rx_prev <= rx;
+
                 case rx_state is
                     when idle =>
                         stb <= '0';
                         msg <= (others => '0');
-                        if (rx = '0') then
+                        if (rx = '0') and (rx_prev = '1') then
                             rx_state <= start;
                         end if;
 
@@ -76,8 +80,10 @@ begin
                     when stop =>
                         if (cnt = CLKS_PER_BIT-1) then
                             cnt  <= 0;
-                            dout <= msg;
-                            stb  <= '1';
+                            if (rx = '1') then
+                                dout <= msg;
+                                stb  <= '1';
+                            end if;
                             rx_state <= idle;
                         else
                             cnt <= cnt + 1;

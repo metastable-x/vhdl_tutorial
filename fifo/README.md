@@ -6,7 +6,7 @@
 
 In this video we build a **FIFO** (First-In First-Out). FIFOs allow us to store data when the rest of our system isn't ready to use it. We can implement a FIFO on the Basys3 by using the first 14 switches to select a number in binary. The center button is then pressed to store this value in the FIFO. Pressing the left button will spit out the first value entered in the FIFO and display it on the seven segment display. The FIFO has a depth of 16 but this value can be changed to store more data.
 
-### Files
+## Files
 
 | File | Description |
 |------|-------------|
@@ -17,10 +17,10 @@ In this video we build a **FIFO** (First-In First-Out). FIFOs allow us to store 
 
 > **Note:** Be sure to add `btn_debounce.vhd` from `../db/` as its required for bitstream generation.
 
-## Edits Made
+## Change Log
 
-| Date | Change | Reason |
-|------|--------|--------|
-| 5/15/26 | `wr_en` & `rd_en` are now `wr_stb` & `rd_stb` | `stb` means that the data associated is only valid for a single clock cycle. `en` can mean different things to different systems so we've changed it for clarity. |
-| 11/14/26 | `rd_stb` changed to `rd_pop` with `rd_stb` now the read data output strobe | `rd_stb` makes more sense as an output signal indicating that `rd_data` is valid for that clock cycle. |
+| Date | File | Change | Reason |
+|------|------|--------|--------|
+| 5/15/26 | `fifo.vhd`<br>`fifo_top.vhd` | `wr_en` & `rd_en` are now `wr_stb` & `rd_stb` | `stb` means that the data associated is only valid for a single clock cycle. `en` can mean different things to different systems so we've changed it for clarity. |
+| 11/14/26 | `fifo.vhd`<br>`fifo_top.vhd` | `rd_stb` changed to `rd_pop` with `rd_stb` now the read data output strobe | `rd_stb` makes more sense as an output signal indicating that `rd_data` is valid for that clock cycle. |
 
