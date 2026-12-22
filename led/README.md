@@ -16,7 +16,8 @@ For this video, we test the onboard LEDs of the Basys3 with four major tests: tu
 | `led_test.vhd` | Top level file for a binary counter using all LEDs |
 | `led_test.xdc` | Basys3 constraint file for LED tests|
 
-> **Note:** This folder now contains four top files so you'll have to select the specific test you'd like to run as the top in Vivado to be able to create a bitfile.
+> **Note:**
+> This folder now contains four top files so you'll have to select the specific test you'd like to run as the top in Vivado to be able to create a bitfile.
 
 ## Change Log
 

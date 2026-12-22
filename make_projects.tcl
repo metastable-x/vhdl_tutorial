@@ -59,5 +59,12 @@ add_files -fileset constrs_1 -norecurse {uart/parity/uart.xdc}
 set_property top uart_top [current_fileset]
 close_project
 
+create_project uart_flowctrl $outdir/uart_flowctrl -part $part -force
+add_files -norecurse {uart/rx/ascii_pkg.vhd uart/rx/msg_pkg.vhd uart/parity/uart_pkg.vhd uart/parity/uart_tx.vhd uart/parity/uart_rx.vhd uart/flowctrl/uart_top.vhd uart/flowctrl/uart_ctrl.vhd fifo/fifo.vhd db/btn_debounce.vhd fifo/seg_driver.vhd}
+add_files -fileset constrs_1 -norecurse {uart/flowctrl/uart.xdc}
+set_property top uart_top [current_fileset]
+update_compile_order -fileset sources_1
+close_project
+
 cd $original_dir
 puts "ALL_PROJECTS_CREATED"

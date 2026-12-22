@@ -16,12 +16,18 @@ Building on our UART RX, we add a parity bit to the frame. Now, `uart_top.vhd`, 
 | `uart_pkg.vhd` | Package for UART constants and functions |
 | `uart.xdc` | Basys3 constraint file |
 
-> **Note:** Be sure to add `uart_pkg.vhd`, `ascii_pkg.vhd`, and `msg_pkg.vhd` from `../rx/`, `btn_debounce.vhd` from `../../db/`, and `seg_driver.vhd` from `../../fifo/` as they're required for bitstream generation.
+> **Note:**
+> Before generating the bitstream, add these shared source files to your Vivado project.
+>
+> [`../rx/`](../rx/)&ensp;&ensp;&ensp;&ensp;&ensp; -> `ascii_pkg.vhd`, `msg_pkg.vhd`, `uart_ctrl.vhd`<br>
+> [`../../db/`](../../db/)&ensp;&ensp; -> `btn_debounce.vhd`<br>
+> [`../../fifo/`](../../fifo/) -> `seg_driver.vhd`
 
 ## Change Log
 
 | Date | File | Change | Reason |
 |------|------|--------|--------|
 | 11/14/26 | `uart_pkg.vhd` | Changed the `parity_calc` input `msg` to `data` | Using the term `data` is more accurate. |
-| 12/3/26 | `uart_rx.vhd` | Require valid parity and a high stop bit before updating `dout`. Use `rx_prev` to detect a falling edge in `idle`. | To reject frames with a low stop bit, count framing errors on the LEDs, and prevent a line held low from triggering another frame. |
+| 12/3/26 | `uart_rx.vhd` | Require valid parity and a high stop bit before updating `dout` using `rx_prev` to detect a falling edge in `idle` | To reject frames with a low stop bit, count framing errors on the LEDs, and prevent a line held low from triggering another frame. |
+| 12/22/26 | `uart_rx.vhd` | Added `rx_meta` and `rx_sync` | Prevent metastablity issues for the previous fixes with `rx_prev`. |
 

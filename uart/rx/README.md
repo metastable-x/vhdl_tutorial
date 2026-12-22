@@ -17,7 +17,12 @@ Building on our UART transmitter, we now add a receiver. This additon allows us 
 | `msg_pkg.vhd` | TX message package |
 | `uart.xdc` | Basys3 constraint file |
 
-> **Note:** Be sure to add `uart_tx.vhd` from `../tx/`, `btn_debounce.vhd` from `../../db/`, and `seg_driver.vhd` from `../../fifo/` as they're required for bitstream generation.
+> **Note:**
+> Before generating the bitstream, add these shared source files to your Vivado project.
+>
+> [`../tx/`](../tx/)&ensp;&ensp;&ensp;&ensp;&ensp; -> `uart_tx.vhd`<br>
+> [`../../db/`](../../db/)&ensp;&ensp; -> `btn_debounce.vhd`<br>
+> [`../../fifo/`](../../fifo/) -> `seg_driver.vhd`
 
 ## Change Log
 

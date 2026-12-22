@@ -18,6 +18,8 @@ end entity;
 
 architecture rtl of uart_rx is
     signal rx_state : uart_state_t := idle;
+    signal rx_meta  : std_logic    := '1';
+    signal rx_sync  : std_logic    := '1';
     signal rx_prev  : std_logic    := '1';
 
     signal msg     : std_logic_vector(7 downto 0) := (others => '0');
@@ -38,10 +40,14 @@ begin
                 idx      <= 0;
                 stb      <= '0';
                 err      <= '0';
+                rx_meta  <= rx;
+                rx_sync  <= rx;
                 rx_prev  <= rx;
                 rx_state <= idle;
             else
-                rx_prev <= rx;
+                rx_meta <= rx;
+                rx_sync <= rx_meta;
+                rx_prev <= rx_sync;
 
                 case rx_state is
                     when idle =>
@@ -49,14 +55,14 @@ begin
                         err     <= '0';
                         msg     <= (others => '0');
                         msg_err <= '0';
-                        if (rx = '0') and (rx_prev = '1') then
+                        if (rx_sync = '0') and (rx_prev = '1') then
                             rx_state <= start;
                         end if;
 
                     when start =>
                         if (cnt = CLKS_PER_BIT/2) then
                             cnt <= 0;
-                            if (rx = '0') then
+                            if (rx_sync = '0') then
                                 rx_state <= data;
                             else
                                 rx_state <= idle;
@@ -68,7 +74,7 @@ begin
                     when data =>
                         if (cnt = CLKS_PER_BIT-1) then
                             cnt      <= 0;
-                            msg(idx) <= rx;
+                            msg(idx) <= rx_sync;
                             if (idx = 7) then
                                 idx <= 0;
                                 if (PARITY = "NONE") then
@@ -86,7 +92,7 @@ begin
                     when par =>
                         if (cnt = CLKS_PER_BIT-1) then
                             cnt <= 0;
-                            if (rx /= parity_calc(msg, PARITY)) then
+                            if (rx_sync /= parity_calc(msg, PARITY)) then
                                 msg_err <= '1';
                             end if;
                             rx_state <= stop;
@@ -97,14 +103,13 @@ begin
                     when stop =>
                         if (cnt = CLKS_PER_BIT-1) then
                             cnt <= 0;
-                            if (msg_err = '0') and (rx = '1') then
-                                dout     <= msg;
-                                stb      <= '1';
-                                rx_state <= idle;
+                            if (msg_err = '0') and (rx_sync = '1') then
+                                dout <= msg;
+                                stb  <= '1';
                             else
-                                err      <= '1';
-                                rx_state <= idle;
+                                err  <= '1';
                             end if;
+                            rx_state <= idle;
                         else
                             cnt <= cnt + 1;
                         end if;
